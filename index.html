@@ -1,0 +1,972 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="DesZWY7Y6btitPJF7xO4Hu-z2K3DQkTfWj4gHmcDjIQ" />
+<link rel="icon" href="/images/browserlogo.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hitia Door Supplier LLC | Interior Door Supplier</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f6f8fb;
+  --white:#ffffff;
+  --border:#e5e7eb;
+  --text:#0f172a;
+  --muted:#64748b;
+  --primary:#1d4ed8;
+  --primary-soft:#e0e7ff;
+}
+
+/* RESET */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  color:var(--text);
+  position: relative;
+  min-height: 100vh;
+  overflow-x:hidden;
+
+  background-color:#0b1f3a; /* deep blueprint navy */
+}
+
+
+/* HEADER */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column; /* IMPORTANT */
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* LOGO + COMPANY NAME LEFT SIDE */
+.header-left{
+  display:flex;
+  align-items:center;
+  width: 50%;
+}
+
+.header-left img{
+  height:60px;
+  width:auto;
+  display:block;
+  margin-left:0;
+}
+
+.header-left h1{
+  font-size:20px;
+  font-weight:600;
+  margin:0 0 0 12px;
+}
+
+/* ACTION BUTTONS ON RIGHT */
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-right:24px;
+}
+
+.header-actions a{
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:999px;
+}
+
+/* HERO IMAGE SECTION */
+.hero-bg { position: relative; width: 100%; height: 90vh; background: url("/images/Hitia.webp") center center / cover no-repeat; }
+
+
+/* HERO TEXT SECTION */
+.hero-text {
+  max-width: 900px;
+  margin: -70vh auto 80px; 
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text-inner {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  color: #000;
+  display: inline-block;
+}
+
+.hero-text-inner h2 {
+  font-size: clamp(28px, 6vw, 46px);
+  margin-bottom: 16px;
+}
+
+.hero-text-inner p {
+  font-size: 17px;
+  margin-bottom: 28px;
+  color: #000;
+}
+
+.hero-cta a {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-trust {
+  margin-top: 22px;
+  display: inline-flex;
+  gap: 28px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: rgba(255,255,255,0.85);
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+
+/* SECTIONS */
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:80px 24px;
+  position: relative;
+  z-index: 1;
+  background: rgba(246,248,251,0.95);
+  border-radius: 20px;
+}
+
+section h2{
+  text-align:center;
+  font-size:clamp(24px,4vw,34px);
+  margin-bottom:14px;
+}
+
+.section-sub{
+  text-align:center;
+  max-width:720px;
+  margin:0 auto 56px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* CATALOG */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:28px;
+}
+
+.product{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.product img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.product-content{padding:20px}
+
+.catalog-btn{
+  display:inline-block;
+  margin-top:16px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  padding:10px 22px;
+  border-radius:999px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* QUOTE */
+#quote{
+  background:var(--white);
+  border-radius:22px;
+  border:1px solid var(--border);
+}
+
+.quote-box{
+  max-width:640px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+form label{
+  display:block;
+  margin-top:14px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+form input, form select{
+  width:100%;
+  margin-top:6px;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+form button{
+  margin-top:28px;
+  width:100%;
+  padding:16px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:999px;
+  font-weight:700;
+}
+
+/* INFO FOOTER */
+.footer-info{
+  background:#0f172a;
+  color:#c7d2fe;
+  padding:70px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:36px;
+}
+
+.footer-grid h3{
+  color:#fff;
+  margin-bottom:14px;
+}
+
+.footer-grid p, .footer-grid a{
+  font-size:14px;
+  color:#c7d2fe;
+  text-decoration:none;
+  line-height:1.6;
+}
+
+.footer-grid a:hover{
+  color:var(--primary);
+}
+
+/* COPYRIGHT */
+footer{
+  background:#020617;
+  color:#94a3b8;
+  text-align:center;
+  padding:18px;
+  font-size:13px;
+}
+
+/* MOBILE RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .header-left {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .header-left h1 {
+    font-size: 18px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin-right: 0;
+  }
+
+  .hero-text {
+    margin: -60vh auto 40px;
+    padding: 0 16px;
+  }
+
+  .hero-text-inner {
+    padding: 24px 20px;
+  }
+
+  .hero-text-inner h2 {
+    font-size: clamp(22px, 5vw, 36px);
+  }
+
+  .hero-text-inner p {
+    font-size: 15px;
+  }
+
+  .hero-cta a {
+    padding: 12px 24px;
+    display: block;
+    margin: 8px 0 0 0;
+  }
+
+  .hero-trust {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  section {
+    padding: 40px 16px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product img {
+    height: 160px;
+  }
+
+  .product-content {
+    padding: 16px;
+  }
+
+  .quote-box {
+    padding: 24px 16px;
+  }
+
+  form label {
+    font-size: 12px;
+  }
+
+  form input,
+  form select {
+    padding: 12px;
+  }
+
+  form button {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+/* PROFESSIONAL ENHANCEMENTS */
+.hero-text-inner{
+  box-shadow:0 25px 60px rgba(0,0,0,.12);
+}
+
+section{
+  box-shadow:0 10px 40px rgba(0,0,0,.04);
+}
+
+/* CERTIFICATIONS SECTION */
+.certifications-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:28px;
+  margin-top:40px;
+}
+
+.cert-box{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+  text-align:center;
+  transition:.2s ease;
+}
+/* Make mini descriptions black in Certifications and Reach sections */
+#certifications .cert-box p,
+#reach .reach-box li {
+  color: #000 !important;
+}
+
+
+.cert-box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
+
+.cert-box h3{
+  margin-bottom:10px;
+  font-size:16px;
+}
+
+.cert-box p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* REACH SECTION */
+.reach-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:36px;
+  margin-top:50px;
+}
+
+.reach-box{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:32px;
+}
+
+.reach-box h3{
+  margin-bottom:14px;
+}
+
+.reach-box ul{
+  padding-left:18px;
+  margin:0;
+}
+
+.reach-box li{
+  margin-bottom:8px;
+  font-size:14px;
+  color:var(--muted);
+}
+/* BLUEPRINT GRID BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+
+  /* small grid lines */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+
+    /* larger grid lines */
+    linear-gradient(rgba(255,255,255,0.08) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 2px, transparent 2px);
+
+  background-size:
+    40px 40px,
+    40px 40px,
+    200px 200px,
+    200px 200px;
+
+  animation: blueprintMove 120s linear infinite;
+}
+
+/* Very slow movement */
+@keyframes blueprintMove{
+  from { transform: translate(0,0); }
+  to { transform: translate(200px,200px); }
+}
+/* ===== GLASS EFFECT SECTIONS ===== */
+
+/* Apply glass style to all main sections */
+section,
+#quote,
+#catalog,
+#certifications,
+#reach{
+  background: rgba(255,255,255,0.55) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,.08);
+}
+
+/* Hero text glass upgrade */
+.hero-text-inner{
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 25px 70px rgba(0,0,0,.15);
+}
+
+/* Product cards glass style */
+.product{
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 15px 40px rgba(0,0,0,.08);
+}
+
+/* Certification & reach boxes glass */
+.cert-box,
+.reach-box{
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 15px 40px rgba(0,0,0,.06);
+}
+/* Transparent background for Certifications and Reach sections */
+#certifications,
+#reach {
+  background: none !important;      /* Remove any color/gradient */
+  backdrop-filter: none !important; /* Remove blur/glass */
+  -webkit-backdrop-filter: none !important;
+  border: none !important;          /* Remove border */
+  box-shadow: none !important;      /* Remove shadow */
+}
+/* White headings for transparent sections */
+#certifications h2,
+#reach h2 {
+  color: #ffffff;
+}
+
+/* Optional: white subtext for better readability */
+#certifications .section-sub,
+#reach .section-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+#certifications::after,
+#reach::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url('/images/grid-overlay.png'); /* semi-transparent PNG */
+  opacity: 0.1; /* very subtle */
+  z-index:0;
+  pointer-events: none;
+}
+/* Move Reach section up slightly */
+#reach {
+  margin-top: 30px; /* default was likely larger */
+  padding-top: 50px; /* reduce vertical padding if needed */
+}
+
+/* Move Quote section up slightly */
+#quote {
+  margin-top: 30px; /* default might be more */
+  padding-top: 40px; /* optional, reduce top padding */
+}
+/* ===== ANNOUNCEMENT BAR ===== */
+.announcement-bar {
+  background: #1d4ed8;
+  color: #fff;
+  overflow: hidden;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+section {
+  scroll-margin-top: 150px;
+}
+
+.announcement-track {
+  white-space: nowrap;
+  display: inline-block;
+  padding-left: 100%;      /* start offscreen to the right */
+  animation: scrollAnnouncement 35s linear infinite;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.announcement-track span {
+  display: inline-block;
+  padding-right: 50px;     /* space between repeated messages */
+}
+
+@keyframes scrollAnnouncement {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17845905890"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17845905890');
+</script>
+
+
+</head>
+
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <a href="index.html"><img src="/images/logo.png" alt="Hitia Depot Logo"></a>
+      <h1>Hitia Door Depot LLC - NYC Branch</h1>
+    </div>
+    <div class="header-actions">
+      <a href="#quote" class="btn-primary">Get a Quote</a>
+      <a href="tel:+13126840487" class="btn-primary">Call Us</a>
+    </div>
+  </div>
+
+  <!-- Announcement Bar BELOW main header content -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>🚚 Free delivery for all orders in the next 24 hours • </span>
+<span>🗽 3 day delivery for all orders in the tri-state area • </span>
+<span>🚚 Free delivery for all orders in the next 24 hours • </span>
+<span>🗽 3 day delivery for all orders in the tri-state areaan>
+    </div>
+  </div>
+</header>
+<div class="hero-bg"></div>
+
+<div class="hero-text">
+  <div class="hero-text-inner">
+    <h2>NY Wholesale Interior Doors for Contractors & Builders</h2>
+    <p>Reliable bulk interior door supply with contractor pricing.</p>
+    <div class="hero-cta">
+      <a href="#quote">Request Pricing</a>
+      <a href="tel:+13126840487" class="btn-primary" style="margin-left:12px;">Call Us</a>
+      <a href="#catalog" class="btn-primary" style="margin-left:12px;">View Products</a>
+    </div>
+    <div class="hero-trust">
+      <div>✔ 3 Day Delivery</div>
+      <div>✔ Volume Pricing</div>
+      <div>✔ Contractor Support</div>
+    </div>
+  </div>
+</div>
+
+<section id="catalog">
+  <h2>Door Catalog</h2>
+  <p class="section-sub">Browse our available interior door categories.</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="images/DY-4.webp">
+      <div class="product-content">
+        <h3>Wooden Doors</h3>
+        <p>Interior wooden doors.</p>
+        <a class="catalog-btn" href="wooden-doors.html">View Catalog</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="/images/HTA-W-08.webp">
+      <div class="product-content">
+        <h3>Aluminum Wooden Doors</h3>
+        <p>Wood doors with aluminum frames.</p>
+        <a class="catalog-btn" href="aluminum-wooden-doors.html">View Catalog</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="/images/HTA-G-02.webp">
+      <div class="product-content">
+        <h3>Aluminum Glass Doors</h3>
+        <p>Modern aluminum glass doors.</p>
+        <a class="catalog-btn" href="aluminum-glass-doors.html">View Catalog</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="certifications">
+  <h2>Certifications & Compliance</h2>
+  <p class="section-sub">
+    Our interior doors meet industry standards required for commercial, residential,
+    and large-scale contractor projects.
+  </p>
+
+  <div class="certifications-grid">
+
+    <div class="cert-box">
+      <h3>Fire-Rated Options 🔥</h3>
+      <p>Available 20, 45, and 60-minute fire-rated interior door systems suitable for code-compliant installations.</p>
+    </div>
+
+    <div class="cert-box">
+      <h3>FSC Certified Materials 🧱</h3>
+      <p>Wood components sourced from responsibly managed forests to meet environmental procurement standards.</p>
+    </div>
+
+    <div class="cert-box">
+      <h3>Commercial Grade Hardware 🔨</h3>
+      <p>Heavy-duty hinges, reinforced cores, and durable frames built for high-traffic environments.</p>
+    </div>
+
+    <div class="cert-box">
+      <h3>Quality Assurance Inspected ✅</h3>
+      <p>Each shipment undergoes structural and finish inspection before warehouse dispatch.</p>
+    </div>
+
+  </div>
+</section>
+<section id="reach">
+  <h2>Our Reach & Distribution Capabilities</h2>
+  <p class="section-sub">
+    Built for contractors, developers, and distributors requiring dependable volume supply.
+  </p>
+
+  <div class="reach-grid">
+
+    <div class="reach-box">
+      <h3>Tri-State Coverage 🗽</h3>
+      <ul>
+        <li>New York</li>
+        <li>New Jersey</li>
+        <li>Connecticut</li>
+        <li>3-Day Local Delivery Available</li>
+      </ul>
+    </div>
+
+    <div class="reach-box">
+      <h3>Wholesale Volume Capacity 📦</h3>
+      <ul>
+        <li>Bulk palletized shipments</li>
+        <li>Multi-unit development supply</li>
+        <li>Contractor tier pricing</li>
+        <li>Consistent inventory availability</li>
+      </ul>
+    </div>
+
+    <div class="reach-box">
+      <h3>Warehouse & Logistics 🏭</h3>
+      <ul>
+        <li>U.S.-based inventory storage</li>
+        <li>Scheduled contractor pickups</li>
+        <li>Dedicated freight coordination</li>
+        <li>Damage-controlled packaging systems</li>
+      </ul>
+    </div>
+
+    <div class="reach-box">
+      <h3>Who We Serve 🔧</h3>
+      <ul>
+        <li>General Contractors</li>
+        <li>Home Builders</li>
+        <li>Property Developers</li>
+        <li>Interior Remodeling Firms</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="quote">
+  <h2>Request a Quote</h2>
+  <div class="quote-box">
+    <form id="quoteForm" action="https://formspree.io/f/mlgwrzpr" method="POST">
+      <label>Full Name</label>
+      <input type="text" name="fullName">
+
+      <label>Phone Number</label>
+      <input type="tel" name="phone">
+
+      <label>Email</label>
+      <input type="email" name="email">
+
+      <label>Company Name (Optional)</label>
+      <input type="text" name="company">
+
+      <label>Door Type</label>
+      <select name="doorType">
+        <option>Wooden Door</option>
+        <option>Aluminum Wooden Door</option>
+        <option>Aluminum Glass Door</option>
+      </select>
+
+      <label>Door Model</label>
+      <input type="text" name="doorModel">
+
+<label>Dimensions</label>
+<select name="dimensions" id="dimensions">
+  <option value="">Select a size</option>
+  <option>H 80" x W 30" x D 4 1/2"</option>
+  <option>H 80" x W 32" x D 4 1/2"</option>
+  <option>H 80" x W 28" x D 4 1/2"</option>
+  <option>H 84" x W 30" x D 4 1/2"</option>
+  <option>Other</option>
+</select>
+
+      <label>Quantity</label>
+      <input type="number" name="quantity">
+
+      <button type="submit">Submit Quote Request</button>
+    </form>
+  </div>
+</section>
+
+<div class="footer-info">
+  <div class="footer-grid">
+    <div>
+      <h3>About Us</h3>
+      <p>Hitia Depot Wholesale LLC supplies interior doors to contractors, builders, and distributors throughout the Tri-state area.</p>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <p>Email: cpavidson@gmail.com</p>
+      <p>Phone: (312) 684-0487</p>
+      <p>United States</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#">Home</a><br>
+      <a href="#quote">Get a Quote</a><br>
+      <a href="wooden-doors.html">Door Catalog</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Hitia Depot Wholesale LLC. All Rights Reserved.
+</footer>
+
+<script>
+(function () {
+  if (!location.hash.includes("?")) return;
+
+  const [hash, query] = location.hash.split("?");
+  if (hash !== "#quote") return;
+
+  const params = new URLSearchParams(query);
+  const form = document.getElementById("quoteForm");
+  if (!form) return;
+
+  const model = params.get("model");
+  const category = params.get("category");
+
+  if (model) form.doorModel.value = model;
+  if (category) form.doorType.value = category;
+
+  document.getElementById("quote").scrollIntoView({ behavior: "smooth" });
+})();
+</script>
+<script>
+document.getElementById("quoteForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const form = e.target;
+
+  // Remove any existing messages
+  let existingMsg = document.getElementById("quote-success-msg");
+  if(existingMsg) existingMsg.remove();
+  let existingErr = document.getElementById("quote-error-msg");
+  if(existingErr) existingErr.remove();
+
+  // Collect form values
+  const data = {
+    fullName: form.fullName.value.trim(),
+    phone: form.phone.value.trim(),
+    email: form.email.value.trim(),
+    company: form.company.value.trim(), // optional
+    doorType: form.doorType.value,
+    doorModel: form.doorModel.value.trim(),
+    dimensions: form.dimensions.value,
+    quantity: form.quantity.value.trim()
+  };
+
+  // Validation (all required except company)
+  if (!data.fullName || !data.phone || !data.email || !data.doorType || !data.doorModel || !data.dimensions || !data.quantity) {
+    const errMsg = document.createElement("div");
+    errMsg.id = "quote-error-msg";
+    errMsg.textContent = "Please fill out all required fields.";
+    errMsg.style.backgroundColor = "#fee2e2"; // light red background
+    errMsg.style.color = "#b91c1c"; // dark red text
+    errMsg.style.padding = "14px";
+    errMsg.style.marginTop = "16px";
+    errMsg.style.borderRadius = "12px";
+    errMsg.style.textAlign = "center";
+    errMsg.style.fontWeight = "600";
+    form.parentNode.appendChild(errMsg);
+    errMsg.scrollIntoView({behavior: "smooth"});
+    return;
+  }
+
+  // Submit via fetch to Formspree
+  fetch("https://formspree.io/f/mlgwrzpr", {
+    method: "POST",
+    body: JSON.stringify(data),
+    headers: {"Content-Type": "application/json"}
+  })
+  .then(res => {
+   if(res.ok){
+  // Remove previous success message if exists
+  let existingMsg = document.getElementById("quote-success-msg");
+  if(existingMsg) existingMsg.remove();
+
+  // Create success message
+  const msg = document.createElement("div");
+  msg.id = "quote-success-msg";
+  msg.textContent = "Quote Submitted!";
+  msg.style.backgroundColor = "#d1fae5"; // green background
+  msg.style.color = "#065f46"; // dark green text
+  msg.style.padding = "14px";
+  msg.style.marginTop = "16px";
+  msg.style.borderRadius = "12px";
+  msg.style.textAlign = "center";
+  msg.style.fontWeight = "600";
+
+  // Append below form
+  form.parentNode.appendChild(msg);
+
+  // Reset form
+  form.reset();
+  msg.scrollIntoView({behavior: "smooth"});
+
+  // --- Fire Google Ads conversion event ---
+  gtag('event', 'conversion', {
+    'send_to': 'AW-17845905890/wGrBCIysxfkbEOLTy71C',
+    'transaction_id': ''
+  });
+}
+
+  })
+  .catch(err => {
+    console.error(err);
+    const errMsg = document.createElement("div");
+    errMsg.id = "quote-error-msg";
+    errMsg.textContent = "Something went wrong. Please try again.";
+    errMsg.style.backgroundColor = "#fee2e2"; // light red background
+    errMsg.style.color = "#b91c1c"; // dark red text
+    errMsg.style.padding = "14px";
+    errMsg.style.marginTop = "16px";
+    errMsg.style.borderRadius = "12px";
+    errMsg.style.textAlign = "center";
+    errMsg.style.fontWeight = "600";
+    form.parentNode.appendChild(errMsg);
+    errMsg.scrollIntoView({behavior: "smooth"});
+  });
+});
+</script>
+
+
+</body>
+</html>
+

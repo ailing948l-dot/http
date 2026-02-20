@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/images/browserlogo.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wooden Doors Catalog | Hitia Door Depot LLC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ROOT COLORS */
+:root {
+  --bg:#f6f8fb;
+  --white:#fff;
+  --border:#e5e7eb;
+  --text:#0f172a;
+  --muted:#64748b;
+  --primary:#1d4ed8;
+}
+
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin:0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.header-left img {
+  height: 60px;
+  width: auto;
+  cursor: pointer;
+}
+.header-left h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 0 12px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 24px;
+}
+.header-actions a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+}
+
+/* HERO / BANNER */
+.hero {
+  width: 100vw;
+  min-height: 250px;
+  text-align: center;
+  padding: 80px 20px;
+  background-image: url('/images/backgroundbanner.png'); /* replace with your banner image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 0;
+}
+.hero h2, .hero p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+.hero h2 {
+  font-size: 36px;
+  font-weight: 700;
+}
+.hero p {
+  font-size: 18px;
+  margin-top: 12px;
+}
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 15px;
+  }
+  .hero h2 {
+    font-size: 28px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+}
+
+/* SEARCH BAR */
+.search-bar {
+  max-width: 600px;
+  margin: 40px auto 60px;
+  padding: 0 20px;
+}
+.search-bar input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  outline: none;
+}
+.search-bar input:focus {
+  border-color: var(--primary);
+}
+
+/* CATALOG GRID */
+.catalog {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 on desktop */
+  gap: 28px;
+}
+@media (max-width: 768px) {
+  .catalog {
+    grid-template-columns: repeat(2, 1fr); /* 2 on mobile */
+    gap: 16px;
+    padding: 0 12px 40px;
+  }
+}
+
+/* DOOR CARD */
+.door {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0px; /* rectangular instead of rounded */
+  overflow: hidden;
+  cursor: pointer;
+  transition: .15s;
+  opacity: 1;
+}
+.door:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+}
+.door img {
+  width: 100%;
+  aspect-ratio: 3/4; /* rectangular */
+  object-fit: cover;
+}
+.door-content {
+  text-align: center;
+  padding: 14px;
+}
+.view-btn {
+  margin-top: 10px;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal.show {
+  display: flex;
+}
+.modal-content {
+  background: var(--white);
+  border-radius: 22px;
+  width: auto;          /* auto width */
+  max-width: 600px;     /* desktop max */
+  max-height: 90vh;     /* fits viewport */
+  padding: 28px;
+  position: relative;
+  overflow-y: auto;     /* only scroll if content exceeds 90% viewport */
+}
+.close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 26px;
+  cursor: pointer;
+}
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.modal-body img {
+  width: 100%;
+  border-radius: 12px;
+}
+.modal-info p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.quote-btn {
+  margin-top: 18px;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+
+@media(max-width:900px) {
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PAGINATION */
+.pagination {
+  position: sticky;
+  bottom: 20px;
+  z-index: 1500;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 40px auto;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: fit-content;
+}
+.page-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--white);
+  transition: .2s;
+}
+.page-btn.active, .page-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* FOOTER */
+.footer-info{
+  background:#0f172a;
+  color:#c7d2fe;
+  padding:70px 24px;
+}
+.footer-grid{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:36px;
+}
+.footer-grid h3{
+  color:#fff;
+  margin-bottom:14px;
+}
+.footer-grid p, .footer-grid a{
+  font-size:14px;
+  color:#c7d2fe;
+  text-decoration:none;
+  line-height:1.6;
+}
+.footer-grid a:hover{
+  color:var(--primary);
+}
+footer{
+  background:#020617;
+  color:#94a3b8;
+  text-align:center;
+  padding:18px;
+  font-size:13px;
+}
+
+/* MOBILE-FRIENDLY MODAL & CATALOG ADJUSTMENTS */
+@media (max-width: 768px) {
+  /* Catalog: adjust gap and padding */
+  .door img {
+    height: auto; /* let images scale naturally */
+  }
+  .door-content {
+    padding: 12px;
+  }
+
+  /* Modal adjustments */
+  .modal-content {
+    width: 95%;        /* almost full width on mobile */
+    max-height: 90vh;  /* fits screen */
+    padding: 20px;
+    border-radius: 16px;
+    overflow-y: auto;
+  }
+  .modal-body {
+    grid-template-columns: 1fr; /* stack vertically */
+    gap: 12px;
+  }
+  .modal-body img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .modal-info p {
+    font-size: 14px;
+    margin: 4px 0;
+  }
+  .quote-btn {
+    width: 100%; /* full width for easy tap */
+    text-align: center;
+    padding: 12px 0;
+    font-size: 16px;
+  }
+
+  /* Close button styling */
+  .close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 32px;
+    color: red;
+    background: white;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    text-align: center;
+    line-height: 44px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+  .close:hover {
+    transform: scale(1.2);
+  }
+}
+.quote-btn-card {
+  margin-top: 8px;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+.quote-btn-card:hover {
+  background: #1e5aea;
+}
+/* ===== ANNOUNCEMENT BAR ===== */
+.announcement-bar {
+  background: #1d4ed8;
+  color: #fff;
+  overflow: hidden;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+section {
+  scroll-margin-top: 150px;
+}
+
+.announcement-track {
+  white-space: nowrap;
+  display: inline-block;
+  padding-left: 100%;      /* start offscreen to the right */
+  animation: scrollAnnouncement 35s linear infinite;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.announcement-track span {
+  display: inline-block;
+  padding-right: 50px;     /* space between repeated messages */
+}
+
+@keyframes scrollAnnouncement {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17845905890"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17845905890');
+</script>
+<!-- Event snippet for Purchase conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-17845905890/wGrBCIysxfkbEOLTy71C',
+      'transaction_id': ''
+      // 'new_customer': true /* calculate dynamically, populate with true/false */,
+  });
+</script>
+
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+         <a href="index.html"><img src="/images/logo.png" alt="Hitia Depot Logo"></a>
+      <h1>NYC Hitia Depot Wholesale LLC</h1>
+    </div>
+    <div class="header-actions">
+      <a href="index.html#quote" class="btn-primary">Get a Quote</a>
+      <a href="tel:+13126840487" class="btn-primary">Call Us</a>
+    </div>
+  </div>
+ <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>🚚 Free delivery for all orders in the next 24 hours • </span>
+<span>🗽 3 day delivery for all orders in the tri-state area • </span>
+<span>🚚 Free delivery for all orders in the next 24 hours • </span>
+<span>🗽 3 day delivery for all orders in the tri-state areaan>
+    </div>
+  </div>
+</header>
+
+<!-- HERO / BANNER -->
+<div class="hero">
+  <h2>Wooden Doors</h2>
+  <p>Select any door for full specifications</p>
+</div>
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search by model, material, finish, size...">
+</div>
+
+<!-- CATALOG -->
+<div class="catalog">
+  <!-- Example Door -->
+<div class="door"
+    data-model="DY-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/DY-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+	<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="DY-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/no.jpg" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="DY-3"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/no.jpg" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-3</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="DY-4"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/DY-4.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-4</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="DY-5"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/DY-5.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-5</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="DY-6"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Grey"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/DY-6.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-6</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="DY-7"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/no.jpg" loading="lazy">
+    <div class="door-content">
+      <p><strong>DY-7</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="MD-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Light Beige Brown"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2" '>
+    <img src="/images/MD-2.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>MD-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="MD-3"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Oak Brown"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/MD-3.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>MD-3</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="MD-4"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Light Beige/Brown/Grey"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/MD-4.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>MD-4</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="MD-7"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Grey/White/Light Beige"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/MD-7.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>MD-7</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="M-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Charcoal Black"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/M-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>M-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+
+  <div class="door"
+    data-model="DK-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Light coffee brown"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/DK-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DK-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="DK-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Black striped white"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/DK-2.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DK-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="DK-3"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/DK-3.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>DK-3</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="C-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Grey with a black stripe"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/C-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>C-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="G-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White with a window"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 28" x D 4 1/2"'>
+    <img src="/images/G-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>G-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="G-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White with a window"
+    data-dimensions='H 80" x W 28" x D 4 1/2" OR H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/G-2.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>G-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="JD-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/JD-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>JD-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="JD-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/JD-2.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>JD-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="JD-4"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/JD-4.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>JD-4</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="JD-5"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/JD-5.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>JD-5</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="F-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Primed White"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/no.jpg" loading="lazy">
+    <div class="door-content">
+      <p><strong>F-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="F-5"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White beige"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/F-5.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>F-5</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="F-6"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/F-6.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>F-6</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="F-7"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Light brown beige"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/F-7.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>F-7</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="FA-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Light grey"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/FA-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>FA-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="A-1"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Oak brown"
+    data-dimensions='H 80" x W 30" x D 4 1/2" OR H 80" x W 32" x D 4 1/2"'>
+    <img src="/images/A-1.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>A-1</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="A-2"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="Bluish grey"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/A-2.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>A-2</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>
+  <div class="door"
+    data-model="A-3"
+    data-category="Wooden Door"
+    data-construction="Prehung"
+    data-frame="Included"
+    data-lock="Not Included"
+    data-material="Solid Core Wood"
+    data-finish="White"
+    data-dimensions='H 80" x W 30" x D 4 1/2"'>
+    <img src="/images/A-3.webp" loading="lazy">
+    <div class="door-content">
+      <p><strong>A-3</strong></p>
+      <p>Prehung</p>
+      <p>Material: Solid Core Wood</p>
+      <a class="view-btn">View</a>
+<a class="quote-btn-card">Get Quote</a>
+
+    </div>
+  </div>  <!-- Add more doors as needed -->
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination" id="pagination"></div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="modal-body">
+      <img id="mImg">
+      <div class="modal-info">
+        <p><strong>Model:</strong> <span id="mModel"></span></p>
+        <p><strong>Category:</strong> <span id="mCategory"></span></p>
+        <p><strong>Construction:</strong> <span id="mConstruction"></span></p>
+        <p><strong>Frame:</strong> <span id="mFrame"></span></p>
+        <p><strong>Lock:</strong> <span id="mLock"></span></p>
+        <p><strong>Material:</strong> <span id="mMaterial"></span></p>
+        <p><strong>Finish:</strong> <span id="mFinish"></span></p>
+        <p><strong>Dimensions:</strong> <span id="mDimensions"></span></p>
+        <a id="quoteBtn" class="quote-btn">Get Quote</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Modal logic
+const modal = document.getElementById("modal");
+const quoteBtn = document.getElementById("quoteBtn");
+const mImg = document.getElementById("mImg");
+const mModel = document.getElementById("mModel");
+const mCategory = document.getElementById("mCategory");
+const mConstruction = document.getElementById("mConstruction");
+const mFrame = document.getElementById("mFrame");
+const mLock = document.getElementById("mLock");
+const mMaterial = document.getElementById("mMaterial");
+const mFinish = document.getElementById("mFinish");
+const mDimensions = document.getElementById("mDimensions");
+
+// Search and Pagination
+const searchInput = document.getElementById("searchInput");
+const catalog = document.querySelector(".catalog");
+const pagination = document.getElementById("pagination");
+let doors = Array.from(document.querySelectorAll(".door"));
+const doorsPerPage = 10;
+let currentPage = 1;
+
+// Open modal on view click
+doors.forEach(door => {
+  door.querySelector(".view-btn").onclick = () => {
+    mImg.src = door.querySelector("img").src;
+    mModel.textContent = door.dataset.model;
+    mCategory.textContent = door.dataset.category;
+    mConstruction.textContent = door.dataset.construction;
+    mFrame.textContent = door.dataset.frame;
+    mLock.textContent = door.dataset.lock;
+    mMaterial.textContent = door.dataset.material;
+    mFinish.textContent = door.dataset.finish;
+    mDimensions.textContent = door.dataset.dimensions;
+
+    quoteBtn.href = `index.html#quote?category=${encodeURIComponent(door.dataset.category)}&model=${encodeURIComponent(door.dataset.model)}&construction=${encodeURIComponent(door.dataset.construction)}`;
+
+    modal.classList.add("show");
+  };
+});
+
+document.querySelector(".close").onclick = () => modal.classList.remove("show");
+window.onclick = e => { if(e.target === modal) modal.classList.remove("show"); }
+
+// Normalize string
+const normalize = str => str.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// Render doors with pagination
+function renderDoors() {
+  const query = normalize(searchInput.value);
+  let filteredDoors = doors.filter(door => {
+    const searchableText = normalize(`
+      ${door.dataset.model}
+      ${door.dataset.category}
+      ${door.dataset.construction}
+      ${door.dataset.material}
+      ${door.dataset.finish}
+      ${door.dataset.dimensions}
+    `);
+    return searchableText.includes(query);
+  });
+
+  const totalPages = Math.ceil(filteredDoors.length / doorsPerPage);
+  if(currentPage > totalPages) currentPage = totalPages || 1;
+  const start = (currentPage - 1) * doorsPerPage;
+  const end = start + doorsPerPage;
+
+  doors.forEach(door => { door.style.display = 'none'; });
+  filteredDoors.slice(start, end).forEach(door => { door.style.display = 'block'; });
+
+  renderPagination(totalPages);
+}
+
+// Pagination buttons
+function renderPagination(totalPages) {
+  pagination.innerHTML = '';
+
+  // PREVIOUS BUTTON
+  const prevBtn = document.createElement('button');
+  prevBtn.textContent = 'Previous';
+  prevBtn.className = 'page-btn';
+  prevBtn.disabled = currentPage === 1;
+  prevBtn.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderDoors();
+      window.scrollTo({ top: 0, behavior: 'smooth' }); // scroll to top on page change
+    }
+  };
+  pagination.appendChild(prevBtn);
+
+  // PAGE NUMBERS
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.textContent = i;
+    btn.className = 'page-btn';
+    if (i === currentPage) btn.classList.add('active');
+    btn.onclick = () => {
+      currentPage = i;
+      renderDoors();
+      window.scrollTo({ top: 0, behavior: 'smooth' }); // scroll to top on page change
+    };
+    pagination.appendChild(btn);
+  }
+
+  // NEXT BUTTON
+  const nextBtn = document.createElement('button');
+  nextBtn.textContent = 'Next';
+  nextBtn.className = 'page-btn';
+  nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+  nextBtn.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderDoors();
+      window.scrollTo({ top: 0, behavior: 'smooth' }); // scroll to top on page change
+    }
+  };
+  pagination.appendChild(nextBtn);
+}
+
+
+
+
+// Search input
+searchInput.addEventListener('input', () => { currentPage=1; renderDoors(); });
+
+// Initial render
+renderDoors();
+// Add functionality for quote buttons on door cards
+doors.forEach(door => {
+  const cardQuoteBtn = door.querySelector(".quote-btn-card");
+  cardQuoteBtn.onclick = (e) => {
+    e.preventDefault();
+    // Redirect to the quote section with prefilled query params
+    window.location.href = `index.html#quote?category=${encodeURIComponent(door.dataset.category)}&model=${encodeURIComponent(door.dataset.model)}&construction=${encodeURIComponent(door.dataset.construction)}`;
+  };
+});
+
+</script>
+
+<!-- FOOTER -->
+<div class="footer-info">
+  <div class="footer-grid">
+    <div>
+      <h3>About Us</h3>
+      <p>Hitia Depot Wholesale LLC supplies interior doors to contractors, builders, and distributors nationwide.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: cpavidson@gmail.com</p>
+      <p>Phone: (312) 684-0487</p>
+      <p>United States</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="index.html#quote">Get a Quote</a><br>
+      <a href="wooden-doors.html">Door Catalog</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Hitia Depot Wholesale LLC. All Rights Reserved.
+</footer>
+
+</body>
+</html>
+
+
+
